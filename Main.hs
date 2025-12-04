@@ -9,7 +9,7 @@ import Control.Exception (catch, SomeException)
 
 main :: IO ()
 main = do
-    putStrLn "=== Compilador de Lambda Cálculo Tipado ==="
+    putStrLn "=== Compilador ==="
     putStrLn "Digite suas expressões (ou 'quit' para sair):"
     putStrLn ""
     repl

@@ -33,26 +33,29 @@ import Lexer
 %left "||"
 %left "&&"
 %left '+' '*'
+%left APP
 
 %%
 
-Expr : num                        { Num $1 }
-     | true                       { BTrue }
-     | false                      { BFalse }
-     | Expr '+' Expr              { Add $1 $3 }
-     | Expr '*' Expr              { Times $1 $3 }
-     | Expr "&&" Expr             { And $1 $3 }
-     | Expr "||" Expr             { Or $1 $3 }
-     | '(' Expr ')'               { Paren $2 }
-     | if Expr then Expr else Expr { If $2 $4 $6 }
-     | var                        { Var $1 }
-     | '\\' var ':' Type '.' Expr { Lam $2 $4 $6 }
-     | Expr Expr                  { App $1 $2 }
+Expr : Atom                              { $1 }
+     | Expr '+' Expr                     { Add $1 $3 }
+     | Expr '*' Expr                     { Times $1 $3 }
+     | Expr "&&" Expr                    { And $1 $3 }
+     | Expr "||" Expr                    { Or $1 $3 }
+     | if Expr then Expr else Expr       { If $2 $4 $6 }
+     | '\\' var ':' Type '.' Expr        { Lam $2 $4 $6 }
+     | Expr Atom %prec APP               { App $1 $2 }
 
-Type : Num                        { TNum }
-     | Bool                       { TBool }
-     | Type '->' Type             { TFun $1 $3 }
-     | '(' Type ')'               { $2 }
+Atom : num                               { Num $1 }
+     | true                              { BTrue }
+     | false                             { BFalse }
+     | var                               { Var $1 }
+     | '(' Expr ')'                      { Paren $2 }
+
+Type : Num                               { TNum }
+     | Bool                              { TBool }
+     | Type '->' Type                    { TFun $1 $3 }
+     | '(' Type ')'                      { $2 }
 
 {
 parseError :: [Token] -> a 

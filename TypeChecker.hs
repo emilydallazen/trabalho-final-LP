@@ -36,6 +36,7 @@ typeof ctx (App e1 e2) = case typeof ctx e1 of
                                                   Just t2 | t2 == tp -> Just tr 
                                                   _ -> Nothing 
                            _ -> Nothing 
+typeof ctx (Paren e) = typeof ctx e
 
 
 typecheck :: Expr -> Expr 
