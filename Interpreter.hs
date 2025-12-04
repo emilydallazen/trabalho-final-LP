@@ -50,6 +50,7 @@ step (App (Lam x tp e1) e2) = if (isValue e2) then
                                 subst x e2 e1 
                               else 
                                 App (Lam x tp e1) (step e2)
+step (App e1 e2) = App (step e1) e2
 
 eval :: Expr -> Expr
 eval e = if isValue e then 
