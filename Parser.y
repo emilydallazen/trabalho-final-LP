@@ -1,41 +1,60 @@
 {
 module Parser where 
 
-import Lexer 
+import Lexer
 }
 
-%name parser 
+%name parser
 %tokentype { Token }
 %error { parseError }
 
-%left '+' '-'
-%left '*'
+%token
+  num    { TokenNum $$ }
+  true   { TokenTrue }
+  false  { TokenFalse }
+  '+'    { TokenPlus }
+  '*'    { TokenTimes }
+  "&&"   { TokenAnd }
+  "||"   { TokenOr }
+  '('    { TokenLParen }
+  ')'    { TokenRParen }
+  '\\'   { TokenLambda }
+  '->'   { TokenArrow }
+  ':'    { TokenColon }
+  '.'    { TokenDot }
+  if     { TokenIf }
+  then   { TokenThen }
+  else   { TokenElse }
+  var    { TokenVar $$ }
+  Num    { TokenTNum }
+  Bool   { TokenTBool }
 
-%token 
-    num             { TokenNum $$ }
-    true            { TokenTrue }
-    false           { TokenFalse }
-    '+'             { TokenPlus }
-    '*'             { TokenTimes }
-    "&&"            { TokenAnd }
-    "||"            { TokenOr }
-    '('             { TokenLParen }
-    ')'             { TokenRParen }
+%right '->'
+%left "||"
+%left "&&"
+%left '+' '*'
 
-%% 
+%%
 
-Exp     : num           { Num $1 }
-        | true          { BTrue }
-        | false         { BFalse }
-        | Exp '+' Exp   { Add $1 $3 }
-        | Exp '*' Exp   { Times $1 $3 }
-        | Exp "&&" Exp  { And $1 $3 }
-        | Exp "||" Exp  { Or $1 $3 }
-        | '(' Exp ')'   { Paren $2 }
+Expr : num                        { Num $1 }
+     | true                       { BTrue }
+     | false                      { BFalse }
+     | Expr '+' Expr              { Add $1 $3 }
+     | Expr '*' Expr              { Times $1 $3 }
+     | Expr "&&" Expr             { And $1 $3 }
+     | Expr "||" Expr             { Or $1 $3 }
+     | '(' Expr ')'               { Paren $2 }
+     | if Expr then Expr else Expr { If $2 $4 $6 }
+     | var                        { Var $1 }
+     | '\\' var ':' Type '.' Expr { Lam $2 $4 $6 }
+     | Expr Expr                  { App $1 $2 }
 
-{ 
+Type : Num                        { TNum }
+     | Bool                       { TBool }
+     | Type '->' Type             { TFun $1 $3 }
+     | '(' Type ')'               { $2 }
 
+{
 parseError :: [Token] -> a 
 parseError _ = error "Syntax error!"
-
 }

@@ -11,6 +11,16 @@ data Token = TokenNum Int
            | TokenOr 
            | TokenLParen 
            | TokenRParen 
+           | TokenLambda
+           | TokenArrow
+           | TokenColon
+           | TokenDot
+           | TokenIf
+           | TokenThen
+           | TokenElse
+           | TokenVar String
+           | TokenTNum
+           | TokenTBool
            deriving Show 
 
 data Expr = Num Int 
@@ -38,6 +48,10 @@ lexer ('+':cs) = TokenPlus : lexer cs
 lexer ('*':cs) = TokenTimes : lexer cs 
 lexer ('(':cs) = TokenLParen : lexer cs 
 lexer (')':cs) = TokenRParen : lexer cs
+lexer ('\\':cs) = TokenLambda : lexer cs
+lexer ('.':cs) = TokenDot : lexer cs
+lexer (':':cs) = TokenColon : lexer cs
+lexer ('-':'>':cs) = TokenArrow : lexer cs
 lexer ('&':'&':cs) = TokenAnd : lexer cs 
 lexer ('|':'|':cs) = TokenOr : lexer cs  
 lexer (c:cs) | isSpace c = lexer cs 
@@ -50,4 +64,10 @@ lexNum cs = case span isDigit cs of
 
 lexKw cs = case span isAlpha cs of 
              ("true", rest) -> TokenTrue : lexer rest 
-             ("false", rest) -> TokenFalse : lexer rest 
+             ("false", rest) -> TokenFalse : lexer rest
+             ("if", rest) -> TokenIf : lexer rest
+             ("then", rest) -> TokenThen : lexer rest
+             ("else", rest) -> TokenElse : lexer rest
+             ("Num", rest) -> TokenTNum : lexer rest
+             ("Bool", rest) -> TokenTBool : lexer rest
+             (var, rest) -> TokenVar var : lexer rest
