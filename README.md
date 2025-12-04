@@ -177,3 +177,33 @@ cabal run TrabalhoLP
   happy -o Parser.hs Parser.y
   ```
 - Se o comando `happy` não funcionar, verifique se o diretório do Cabal está no PATH.
+
+## Arquivos do Projeto
+
+### Main.hs
+Ponto de entrada do programa, lê a entrada, chama o lexer, o parser, o verificador de tipos e depois o interpretador.
+
+### Lexer.hs / Lexer.x
+Responsável por ler o código-fonte e transformar o texto em tokens.  
+Cada token representa algo importante, como números, nomes, operadores e símbolos.
+
+### Parser.y
+Arquivo da gramática usado pelo Happy.  
+Define como os tokens devem ser combinados para formar expressões e comandos da linguagem.
+
+### Parser.hs
+Arquivo gerado automaticamente pelo Happy a partir do Parser.y.  
+Ele faz a análise sintática de verdade, transformando os tokens em uma árvore sintática (AST).  
+Não deve ser editado manualmente!!
+
+### TypeChecker.hs
+Faz a verificação de tipos.  
+Confere se tudo no programa faz sentido, como operações, variáveis e funções.  
+Se algo estiver errado, ele gera um ERRO DE TIPO.
+
+### Interpreter.hs
+Executa o programa. Percorre a AST e calcula os valores, seguindo as regras da linguagem criada.
+
+### TrabalhoLP.cabal
+Arquivo de configuração do Cabal. Criamos apenas pra facilitar o build.
+Define dependências, módulos, versão e como o projeto deve ser compilado.
