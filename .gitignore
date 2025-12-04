@@ -1,0 +1,14 @@
+# Diretório criado pelo Cabal (v2-build)
+dist-newstyle/
+
+# Diretório antigo do Cabal (v1-build)
+dist/
+
+# Arquivos gerados pelo Happy/Alex
+Parser.hs
+Lexer.hs~
+
+# Arquivos temporários de compilação
+*.hi
+*.o
+
