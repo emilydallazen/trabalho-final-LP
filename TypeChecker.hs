@@ -38,6 +38,29 @@ typeof ctx (App e1 e2) = case typeof ctx e1 of
                            _ -> Nothing 
 typeof ctx (Paren e) = typeof ctx e
 
+typeof ctx (ListL es) = case es of
+                         [] -> Just (TList TNum)
+                         (e:_) -> case typeof ctx e of
+                                    Just t -> if all (\x -> typeof ctx x == Just t) es
+                                              then Just (TList t)
+                                              else Nothing
+                                    Nothing -> Nothing
+
+typeof ctx (ConsL e1 e2) = case (typeof ctx e1, typeof ctx e2) of
+                            (Just t1, Just (TList t2)) | t1 == t2 -> Just (TList t1)
+                            _ -> Nothing
+
+typeof ctx (HeadL e) = case typeof ctx e of
+                        Just (TList t) -> Just t
+                        _ -> Nothing
+
+typeof ctx (TailL e) = case typeof ctx e of
+                        Just (TList t) -> Just (TList t)
+                        _ -> Nothing
+
+typeof ctx (IsEmptyL e) = case typeof ctx e of
+                           Just (TList _) -> Just TBool
+                           _ -> Nothing
 
 typecheck :: Expr -> Expr 
 typecheck e = case typeof [] e of 

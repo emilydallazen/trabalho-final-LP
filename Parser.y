@@ -28,6 +28,12 @@ import Lexer
   var    { TokenVar $$ }
   Num    { TokenTNum }
   Bool   { TokenTBool }
+  '['    { TokenLBracket }
+  ']'    { TokenRBracket }
+  ','    { TokenComma }
+  head   { TokenHead }
+  tail   { TokenTail }
+  IsEmpty { TokenEmpty }
 
 %right '->'
 %left "||"
@@ -45,6 +51,12 @@ Expr : Atom                              { $1 }
      | if Expr then Expr else Expr       { If $2 $4 $6 }
      | '\\' var ':' Type '.' Expr        { Lam $2 $4 $6 }
      | Expr Atom %prec APP               { App $1 $2 }
+     | '[' ListElements ']'              { ListL $2 }
+     | '[' ']'                           { ListL [] }
+     | Atom ':' Atom                     { ConsL $1 $3 }
+     | head Expr                         { HeadL $2 }
+     | tail Expr                         { TailL $2 }
+     | IsEmpty Expr                       { IsEmptyL $2 }
 
 Atom : num                               { Num $1 }
      | true                              { BTrue }
@@ -56,6 +68,10 @@ Type : Num                               { TNum }
      | Bool                              { TBool }
      | Type '->' Type                    { TFun $1 $3 }
      | '(' Type ')'                      { $2 }
+     | '[' Type ']'                      { TList $2 }
+
+ListElements : Atom                      { [$1] }
+             | Atom ',' ListElements     { $1 : $3 }
 
 {
 parseError :: [Token] -> a 

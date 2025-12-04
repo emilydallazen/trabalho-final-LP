@@ -21,6 +21,12 @@ data Token = TokenNum Int
            | TokenVar String
            | TokenTNum
            | TokenTBool
+           | TokenLBracket   
+           | TokenRBracket   
+           | TokenComma           
+           | TokenHead        
+           | TokenTail 
+           | TokenEmpty
            deriving Show 
 
 data Expr = Num Int 
@@ -35,11 +41,17 @@ data Expr = Num Int
           | Var String
           | Lam String Ty Expr 
           | App Expr Expr 
+          | ListL [Expr]
+          | ConsL Expr Expr
+          | HeadL Expr            
+          | TailL Expr            
+          | IsEmptyL Expr
           deriving Show 
 
 data Ty = TNum 
         | TBool 
         | TFun Ty Ty 
+        | TList Ty
         deriving (Show, Eq) 
 
 lexer :: String -> [Token]
@@ -57,6 +69,9 @@ lexer ('|':'|':cs) = TokenOr : lexer cs
 lexer (c:cs) | isSpace c = lexer cs 
              | isDigit c = lexNum (c:cs)
              | isAlpha c = lexKw (c:cs)
+lexer ('[':cs) = TokenLBracket : lexer cs
+lexer (']':cs) = TokenRBracket : lexer cs
+lexer (',':cs) = TokenComma : lexer cs
 lexer _ = error "Lexical error"
 
 lexNum cs = case span isDigit cs of 
@@ -70,4 +85,7 @@ lexKw cs = case span isAlpha cs of
              ("else", rest) -> TokenElse : lexer rest
              ("Num", rest) -> TokenTNum : lexer rest
              ("Bool", rest) -> TokenTBool : lexer rest
+             ("head", rest) -> TokenHead : lexer rest
+             ("tail", rest) -> TokenTail : lexer rest
+             ("IsEmpty", rest) -> TokenEmpty : lexer rest
              (var, rest) -> TokenVar var : lexer rest
