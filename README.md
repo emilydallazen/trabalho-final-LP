@@ -248,7 +248,42 @@ Este compilador implementa um **cálculo lambda simplesmente tipado** com as seg
   true || true    → true
   ```
 
-### 3. Estruturas de Controle
+### 3. Operações com Listas
+- **Lista vazia (`[]`)**: Representa uma lista sem elementos
+  ```
+  []                             → []
+  ```
+
+- **Listas literais**: Listas de números ou booleanos
+  ```
+  [1, 2, 3]                      → [1, 2, 3]
+  [true, false]                  → [true, false]
+  ```
+
+- **`head`**: Retorna o primeiro elemento da lista
+  ```
+  head [1, 2, 3]                 → 1
+  head [10]                      → 10
+  ```
+
+- **`tail`**: Retorna a lista sem o primeiro elemento
+  ```
+  tail [1, 2, 3]                 → [2, 3]
+  tail (tail [1, 2, 3, 4])       → [3, 4]
+  ```
+
+- **`IsEmpty`**: Verifica se a lista está vazia
+  ```
+  IsEmpty []                     → true
+  IsEmpty [1]                    → false
+  ```
+
+- **Operações combinadas**: Uso de head/tail com outras operações
+  ```
+  head [10] + head [20]          → 30
+  ```
+
+### 4. Estruturas de Controle
 - **Condicional (`if-then-else`)**: Avalia uma condição e retorna um valor
   ```
   if true then 5 else 10           → 5
@@ -256,7 +291,7 @@ Este compilador implementa um **cálculo lambda simplesmente tipado** com as seg
   if true && false then 10 else 20 → 20
   ```
 
-### 4. Cálculo Lambda Tipado (Funções)
+### 5. Cálculo Lambda Tipado (Funções)
 - **Definição de função**: Usa a sintaxe `\variável:Tipo. corpo`
   ```
   \x:Num. x + 1                    → função que adiciona 1
@@ -274,14 +309,14 @@ Este compilador implementa um **cálculo lambda simplesmente tipado** com as seg
   \f:Num->Num. \x:Num. f (f x)     → aplica f duas vezes
   ```
 
-### 5. Variáveis
+### 6. Variáveis
 - **Uso de variáveis** em lambdas e expressões
   ```
   \x:Num. \y:Num. x + y            → função que soma dois números
   (\x:Num. x + x) 5                → 10
   ```
 
-### 6. Sistema de Tipos
+### 7. Sistema de Tipos
 O compilador verifica tipos automaticamente:
 - **`Num`**: Tipo numérico
 - **`Bool`**: Tipo booleano
@@ -294,7 +329,7 @@ if 10 then 5 else 3               → ERRO DE TIPO (condição deve ser booleana
 (\x:Num. x + 1) true              → ERRO DE TIPO (argumento deve ser Num)
 ```
 
-### 7. Parênteses
+### 8. Parênteses
 - **Agrupamento de expressões**: Controla a ordem de avaliação
   ```
   (1 + 2) * 3                      → 9
